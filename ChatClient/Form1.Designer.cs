@@ -148,6 +148,7 @@
             // 
             // Form1
             // 
+            AcceptButton = btnGonder;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(702, 433);
