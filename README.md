@@ -33,10 +33,10 @@ TCP üzerinden çalışan, Windows Forms ile geliştirilmiş basit bir istemci-s
 ## Ekran Görüntüleri
 
 ### Sunucu
-![Sunucu ekranı](screenshots/sunucu.png)
+![Sunucu ekranı](Screenshots/sunucu.png)
 
 ### İstemciler
-![İstemci ekranları](screenshots/istemciler.png)
+![İstemci ekranları](Screenshots/istemciler.png)
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
