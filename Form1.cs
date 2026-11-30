@@ -1,21 +1,39 @@
 using System.Net;
 using System.Net.Sockets;
+using System.Text;
 
 namespace ChatServer;
 
+public class BagliIstemci
+{
+    public TcpClient Baglanti { get; }
+    public string KullaniciAdi { get; set; } = "";
+    public string Adres { get; }
+    public DateTime BaglanmaZamani { get; } = DateTime.Now;
+
+    public BagliIstemci(TcpClient baglanti)
+    {
+        Baglanti = baglanti;
+        Adres = baglanti.Client.RemoteEndPoint?.ToString() ?? "bilinmiyor";
+    }
+
+    public override string ToString()
+    {
+        return $"{KullaniciAdi} - {Adres} ({BaglanmaZamani:HH:mm:ss})";
+    }
+}
+
 public partial class Form1 : Form
 {
-    
     private TcpListener? _listener;
-
     private bool _calisiyor = false;
-
-    private readonly List<TcpClient> _istemciler = new();
+    private readonly List<BagliIstemci> _istemciler = new();
 
     public Form1()
     {
         InitializeComponent();
     }
+
     private void Form1_Load(object sender, EventArgs e)
     {
     }
@@ -53,12 +71,10 @@ public partial class Form1 : Form
         {
             try
             {
-                TcpClient istemci = await listener.AcceptTcpClientAsync();
-                _istemciler.Add(istemci);
+                TcpClient tcp = await listener.AcceptTcpClientAsync();
+                var istemci = new BagliIstemci(tcp);
 
-                string bilgi = $"{istemci.Client.RemoteEndPoint}  (bağlandı: {DateTime.Now:HH:mm:ss})";
-                lstIstemciler.Items.Add(bilgi);
-                MesajEkle("Yeni istemci bağlandı: " + istemci.Client.RemoteEndPoint);
+                _ = IstemciyiYonetAsync(istemci);
             }
             catch (ObjectDisposedException)
             {
@@ -68,6 +84,43 @@ public partial class Form1 : Form
             {
                 break;
             }
+        }
+    }
+
+    private async Task IstemciyiYonetAsync(BagliIstemci istemci)
+    {
+        try
+        {
+            using var okuyucu = new StreamReader(istemci.Baglanti.GetStream(), Encoding.UTF8);
+
+            string? ilkSatir = await okuyucu.ReadLineAsync();
+            if (string.IsNullOrWhiteSpace(ilkSatir))
+            {
+                return;
+            }
+
+            istemci.KullaniciAdi = ilkSatir.Trim();
+            _istemciler.Add(istemci);
+            lstIstemciler.Items.Add(istemci);
+            MesajEkle($"{istemci.KullaniciAdi} bağlandı.");
+
+            string? satir;
+            while ((satir = await okuyucu.ReadLineAsync()) != null)
+            {
+                MesajEkle($"{istemci.KullaniciAdi}: {satir}");
+            }
+        }
+        catch (Exception)
+        {
+        }
+        finally
+        {
+            if (_istemciler.Remove(istemci))
+            {
+                lstIstemciler.Items.Remove(istemci);
+                MesajEkle($"{istemci.KullaniciAdi} ayrıldı.");
+            }
+            istemci.Baglanti.Close();
         }
     }
 
@@ -83,9 +136,9 @@ public partial class Form1 : Form
         _calisiyor = false;
         _listener?.Stop();
 
-        foreach (TcpClient istemci in _istemciler)
+        foreach (BagliIstemci istemci in _istemciler.ToList())
         {
-            istemci.Close();
+            istemci.Baglanti.Close();
         }
         _istemciler.Clear();
         lstIstemciler.Items.Clear();
@@ -100,7 +153,7 @@ public partial class Form1 : Form
     private void MesajEkle(string metin)
     {
         lstMesajlar.Items.Add($"[{DateTime.Now:HH:mm:ss}] {metin}");
-        lstMesajlar.TopIndex = lstMesajlar.Items.Count - 1; 
+        lstMesajlar.TopIndex = lstMesajlar.Items.Count - 1;
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)

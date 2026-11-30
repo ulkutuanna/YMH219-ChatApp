@@ -100,6 +100,7 @@
             btnBaglan.TabIndex = 6;
             btnBaglan.Text = "Bağlan";
             btnBaglan.UseVisualStyleBackColor = true;
+            btnBaglan.Click += btnBaglan_Click;
             // 
             // btnBaglantiyiKes
             // 
@@ -109,6 +110,7 @@
             btnBaglantiyiKes.TabIndex = 7;
             btnBaglantiyiKes.Text = "Bağlantıyı Kes";
             btnBaglantiyiKes.UseVisualStyleBackColor = true;
+            btnBaglantiyiKes.Click += btnBaglantiyiKes_Click;
             // 
             // lblDurum
             // 
