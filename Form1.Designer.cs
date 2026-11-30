@@ -28,12 +28,126 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            lstMesajlar = new ListBox();
+            lblMesajlar = new Label();
+            lstIstemciler = new ListBox();
+            lblIstemciler = new Label();
+            lblDurum = new Label();
+            btnDurdur = new Button();
+            btnBaslat = new Button();
+            txtPort = new TextBox();
+            lblPort = new Label();
+            SuspendLayout();
+            // 
+            // lstMesajlar
+            // 
+            lstMesajlar.FormattingEnabled = true;
+            lstMesajlar.Location = new Point(280, 108);
+            lstMesajlar.Name = "lstMesajlar";
+            lstMesajlar.Size = new Size(410, 304);
+            lstMesajlar.TabIndex = 17;
+            // 
+            // lblMesajlar
+            // 
+            lblMesajlar.AutoSize = true;
+            lblMesajlar.Location = new Point(280, 86);
+            lblMesajlar.Name = "lblMesajlar";
+            lblMesajlar.Size = new Size(68, 20);
+            lblMesajlar.TabIndex = 16;
+            lblMesajlar.Text = "Mesajlar:";
+            // 
+            // lstIstemciler
+            // 
+            lstIstemciler.FormattingEnabled = true;
+            lstIstemciler.Location = new Point(12, 108);
+            lstIstemciler.Name = "lstIstemciler";
+            lstIstemciler.Size = new Size(250, 304);
+            lstIstemciler.TabIndex = 15;
+            // 
+            // lblIstemciler
+            // 
+            lblIstemciler.AutoSize = true;
+            lblIstemciler.Location = new Point(12, 86);
+            lblIstemciler.Name = "lblIstemciler";
+            lblIstemciler.Size = new Size(114, 20);
+            lblIstemciler.TabIndex = 14;
+            lblIstemciler.Text = "Bağlı İstemciler:\t";
+            // 
+            // lblDurum
+            // 
+            lblDurum.AutoSize = true;
+            lblDurum.Location = new Point(12, 54);
+            lblDurum.Name = "lblDurum";
+            lblDurum.Size = new Size(154, 20);
+            lblDurum.TabIndex = 13;
+            lblDurum.Text = "Durum: Sunucu Kapalı";
+            // 
+            // btnDurdur
+            // 
+            btnDurdur.Enabled = false;
+            btnDurdur.Location = new Point(310, 8);
+            btnDurdur.Name = "btnDurdur";
+            btnDurdur.Size = new Size(140, 32);
+            btnDurdur.TabIndex = 12;
+            btnDurdur.Text = "Sunucuyu Durdur";
+            btnDurdur.UseVisualStyleBackColor = true;
+            // 
+            // btnBaslat
+            // 
+            btnBaslat.Location = new Point(160, 8);
+            btnBaslat.Name = "btnBaslat";
+            btnBaslat.Size = new Size(140, 32);
+            btnBaslat.TabIndex = 11;
+            btnBaslat.Text = "Sunucuyu Başlat";
+            btnBaslat.UseVisualStyleBackColor = true;
+            // 
+            // txtPort
+            // 
+            txtPort.Location = new Point(60, 11);
+            txtPort.Name = "txtPort";
+            txtPort.Size = new Size(80, 27);
+            txtPort.TabIndex = 10;
+            txtPort.Text = "5000";
+            // 
+            // lblPort
+            // 
+            lblPort.AutoSize = true;
+            lblPort.Location = new Point(12, 14);
+            lblPort.Name = "lblPort";
+            lblPort.Size = new Size(35, 20);
+            lblPort.TabIndex = 9;
+            lblPort.Text = "Port";
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Text = "Form1";
+            ClientSize = new Size(702, 433);
+            Controls.Add(lstMesajlar);
+            Controls.Add(lblMesajlar);
+            Controls.Add(lstIstemciler);
+            Controls.Add(lblIstemciler);
+            Controls.Add(lblDurum);
+            Controls.Add(btnDurdur);
+            Controls.Add(btnBaslat);
+            Controls.Add(txtPort);
+            Controls.Add(lblPort);
+            Name = "Form1";
+            Text = "Chat Sunucusu ";
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private ListBox lstMesajlar;
+        private Label lblMesajlar;
+        private ListBox lstIstemciler;
+        private Label lblIstemciler;
+        private Label lblDurum;
+        private Button btnDurdur;
+        private Button btnBaslat;
+        private TextBox txtPort;
+        private Label lblPort;
     }
 }
