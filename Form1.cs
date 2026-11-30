@@ -1,10 +1,111 @@
-namespace ChatServer
+using System.Net;
+using System.Net.Sockets;
+
+namespace ChatServer;
+
+public partial class Form1 : Form
 {
-    public partial class Form1 : Form
+    
+    private TcpListener? _listener;
+
+    private bool _calisiyor = false;
+
+    private readonly List<TcpClient> _istemciler = new();
+
+    public Form1()
     {
-        public Form1()
+        InitializeComponent();
+    }
+    private void Form1_Load(object sender, EventArgs e)
+    {
+    }
+
+    private async void btnBaslat_Click(object sender, EventArgs e)
+    {
+        if (!int.TryParse(txtPort.Text, out int port) || port < 1 || port > 65535)
         {
-            InitializeComponent();
+            MessageBox.Show("Lütfen 1 ile 65535 arasında geçerli bir port numarası girin.", "Hata");
+            return;
         }
+
+        TcpListener listener;
+        try
+        {
+            listener = new TcpListener(IPAddress.Any, port);
+            listener.Start();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Sunucu başlatılamadı: " + ex.Message, "Hata");
+            return;
+        }
+
+        _listener = listener;
+        _calisiyor = true;
+
+        lblDurum.Text = $"Durum: Sunucu çalışıyor (Port {port})";
+        btnBaslat.Enabled = false;
+        txtPort.Enabled = false;
+        btnDurdur.Enabled = true;
+        MesajEkle("Sunucu başlatıldı.");
+
+        while (_calisiyor)
+        {
+            try
+            {
+                TcpClient istemci = await listener.AcceptTcpClientAsync();
+                _istemciler.Add(istemci);
+
+                string bilgi = $"{istemci.Client.RemoteEndPoint}  (bağlandı: {DateTime.Now:HH:mm:ss})";
+                lstIstemciler.Items.Add(bilgi);
+                MesajEkle("Yeni istemci bağlandı: " + istemci.Client.RemoteEndPoint);
+            }
+            catch (ObjectDisposedException)
+            {
+                break;
+            }
+            catch (SocketException)
+            {
+                break;
+            }
+        }
+    }
+
+    private void btnDurdur_Click(object sender, EventArgs e)
+    {
+        SunucuyuDurdur();
+    }
+
+    private void SunucuyuDurdur()
+    {
+        if (!_calisiyor) return;
+
+        _calisiyor = false;
+        _listener?.Stop();
+
+        foreach (TcpClient istemci in _istemciler)
+        {
+            istemci.Close();
+        }
+        _istemciler.Clear();
+        lstIstemciler.Items.Clear();
+
+        lblDurum.Text = "Durum: Sunucu Kapalı";
+        btnBaslat.Enabled = true;
+        txtPort.Enabled = true;
+        btnDurdur.Enabled = false;
+        MesajEkle("Sunucu durduruldu.");
+    }
+
+    private void MesajEkle(string metin)
+    {
+        lstMesajlar.Items.Add($"[{DateTime.Now:HH:mm:ss}] {metin}");
+        lstMesajlar.TopIndex = lstMesajlar.Items.Count - 1; 
+    }
+
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        SunucuyuDurdur();
+        base.OnFormClosing(e);
     }
 }

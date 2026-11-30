@@ -91,6 +91,7 @@
             btnDurdur.TabIndex = 12;
             btnDurdur.Text = "Sunucuyu Durdur";
             btnDurdur.UseVisualStyleBackColor = true;
+            btnDurdur.Click += btnDurdur_Click;
             // 
             // btnBaslat
             // 
@@ -100,6 +101,7 @@
             btnBaslat.TabIndex = 11;
             btnBaslat.Text = "Sunucuyu Başlat";
             btnBaslat.UseVisualStyleBackColor = true;
+            btnBaslat.Click += btnBaslat_Click;
             // 
             // txtPort
             // 
@@ -134,6 +136,8 @@
             Controls.Add(lblPort);
             Name = "Form1";
             Text = "Chat Sunucusu ";
+            Load += this.Form1_Load;
+            Click += btnBaslat_Click;
             ResumeLayout(false);
             PerformLayout();
         }
