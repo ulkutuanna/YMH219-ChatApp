@@ -44,10 +44,58 @@ public partial class Form1 : Form
             ArayuzuAyarla(true);
             lblDurum.Text = $"Durum: Bağlı ({kullanici})";
             MesajEkle("Sunucuya bağlanıldı.");
+
+            _ = MesajlariDinleAsync(tcp);
         }
         catch (Exception ex)
         {
             MessageBox.Show("Sunucuya bağlanılamadı: " + ex.Message, "Bağlantı Hatası");
+            BaglantiyiTemizle();
+            ArayuzuAyarla(false);
+            lblDurum.Text = "Durum: Bağlı değil";
+        }
+    }
+
+    private async Task MesajlariDinleAsync(TcpClient tcp)
+    {
+        try
+        {
+            using var okuyucu = new StreamReader(tcp.GetStream(), Encoding.UTF8);
+            string? satir;
+            while ((satir = await okuyucu.ReadLineAsync()) != null)
+            {
+                MesajEkle(satir);
+            }
+        }
+        catch (Exception)
+        {
+          
+        }
+
+        if (_tcp == tcp)
+        {
+            BaglantiyiTemizle();
+            ArayuzuAyarla(false);
+            lblDurum.Text = "Durum: Bağlı değil";
+            MesajEkle("Sunucu ile bağlantı koptu.");
+        }
+    }
+    private async void btnGonder_Click(object sender, EventArgs e)
+    {
+        if (_yazici == null) return;
+
+        string mesaj = txtMesaj.Text.Trim();
+        if (mesaj == "") return;
+
+        try
+        {
+            await _yazici.WriteLineAsync(mesaj);
+            txtMesaj.Clear();
+            txtMesaj.Focus();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show("Mesaj gönderilemedi: " + ex.Message, "Hata");
             BaglantiyiTemizle();
             ArayuzuAyarla(false);
             lblDurum.Text = "Durum: Bağlı değil";
@@ -74,6 +122,8 @@ public partial class Form1 : Form
     {
         btnBaglan.Enabled = !bagli;
         btnBaglantiyiKes.Enabled = bagli;
+        btnGonder.Enabled = bagli;
+        txtMesaj.Enabled = bagli;
         txtSunucuIp.Enabled = !bagli;
         txtPort.Enabled = !bagli;
         txtKullaniciAdi.Enabled = !bagli;

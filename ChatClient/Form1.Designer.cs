@@ -144,6 +144,7 @@
             btnGonder.TabIndex = 11;
             btnGonder.Text = "Gönder";
             btnGonder.UseVisualStyleBackColor = true;
+            btnGonder.Click += btnGonder_Click;
             // 
             // Form1
             // 

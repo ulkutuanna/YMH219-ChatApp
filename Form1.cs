@@ -7,6 +7,7 @@ namespace ChatServer;
 public class BagliIstemci
 {
     public TcpClient Baglanti { get; }
+    public StreamWriter Yazici { get; }
     public string KullaniciAdi { get; set; } = "";
     public string Adres { get; }
     public DateTime BaglanmaZamani { get; } = DateTime.Now;
@@ -14,6 +15,7 @@ public class BagliIstemci
     public BagliIstemci(TcpClient baglanti)
     {
         Baglanti = baglanti;
+        Yazici = new StreamWriter(baglanti.GetStream(), new UTF8Encoding(false)) { AutoFlush = true };
         Adres = baglanti.Client.RemoteEndPoint?.ToString() ?? "bilinmiyor";
     }
 
@@ -73,7 +75,6 @@ public partial class Form1 : Form
             {
                 TcpClient tcp = await listener.AcceptTcpClientAsync();
                 var istemci = new BagliIstemci(tcp);
-
                 _ = IstemciyiYonetAsync(istemci);
             }
             catch (ObjectDisposedException)
@@ -103,11 +104,13 @@ public partial class Form1 : Form
             _istemciler.Add(istemci);
             lstIstemciler.Items.Add(istemci);
             MesajEkle($"{istemci.KullaniciAdi} bağlandı.");
+            await HerkeseGonderAsync($"* {istemci.KullaniciAdi} sohbete katıldı.");
 
             string? satir;
             while ((satir = await okuyucu.ReadLineAsync()) != null)
             {
                 MesajEkle($"{istemci.KullaniciAdi}: {satir}");
+                await HerkeseGonderAsync($"{istemci.KullaniciAdi}: {satir}");
             }
         }
         catch (Exception)
@@ -119,8 +122,23 @@ public partial class Form1 : Form
             {
                 lstIstemciler.Items.Remove(istemci);
                 MesajEkle($"{istemci.KullaniciAdi} ayrıldı.");
+                await HerkeseGonderAsync($"* {istemci.KullaniciAdi} sohbetten ayrıldı.");
             }
             istemci.Baglanti.Close();
+        }
+    }
+
+    private async Task HerkeseGonderAsync(string mesaj)
+    {
+        foreach (BagliIstemci istemci in _istemciler.ToList())
+        {
+            try
+            {
+                await istemci.Yazici.WriteLineAsync(mesaj);
+            }
+            catch (Exception)
+            {
+            }
         }
     }
 
