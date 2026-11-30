@@ -12,7 +12,7 @@ TCP üzerinden çalışan, Windows Forms ile geliştirilmiş basit bir istemci-s
 
 ## Kurulum ve Çalıştırma
 
-1. Depoyu klonlayın: `git clone https://github.com/KULLANICIADI/YMH219-ChatApp.git`
+1. Depoyu klonlayın: `git clone https://github.com/ulkutuanna/YMH219-ChatApp.git`
 2. Visual Studio 2026 ile `ChatApp.slnx` dosyasını açın.
 3. Önce **ChatServer** projesini başlangıç projesi yapıp çalıştırın ve **Sunucuyu Başlat** düğmesine basın.
 4. **ChatClient** projesine sağ tıklayıp **Hata Ayıkla → Yeni Örnek Başlat** ile bir ya da daha fazla istemci açın.
@@ -33,10 +33,10 @@ TCP üzerinden çalışan, Windows Forms ile geliştirilmiş basit bir istemci-s
 ## Ekran Görüntüleri
 
 ### Sunucu
-![Sunucu ekranı](screenshots/sunucu.png)
+![Sunucu ekranı](Screenshots/sunucu.png)
 
 ### İstemciler
-![İstemci ekranları](screenshots/istemciler.png)
+![İstemci ekranları](Screenshots/istemciler.png)
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
@@ -47,5 +47,5 @@ TCP üzerinden çalışan, Windows Forms ile geliştirilmiş basit bir istemci-s
 
 ## Öğrenci Bilgileri
 
-- Ad Soyad: Ülkü Tuanna Kara 
-- Öğrenci No: 250541077
+- Ad Soyad: **Ülkü Tuanna Kara**
+- Öğrenci No: **250541077**
